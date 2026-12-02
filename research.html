@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Yucheng Zhu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="index.html">Yucheng Zhu</a>
+  <nav class="tabs"><a href="research.html" aria-current="page">Research</a><a href="publications.html">Publications</a><a href="Yucheng_Zhu_CV.pdf">CV</a></nav>
+</div></header>
+
+<main>
+  <section class="pagehead">
+    <h1>Research</h1>
+    <p>Current and recent projects, including work not yet published: what each project asks, what I did, and the results so far.</p>
+  </section>
+  <div id="projects"></div>
+</main>
+
+<footer><span>© Yucheng Zhu 2026</span><span><a href="mailto:yzhu1227@umd.edu">Email</a> · <a href="https://github.com/yuchengzhu24">GitHub</a></span></footer>
+
+<script>
+{
+const B = "var(--blue)", M = "var(--gray)", I = "var(--ink)";
+let seed = 11;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const T = (x, y, s, extra = "") => `<text x="${x}" y="${y}" font-size="13" font-family="Inter,sans-serif" fill="var(--mute)" ${extra}>${s}</text>`;
+
+/* 1. three frames of a deforming triangle mesh */
+function figMesh() {
+  let out = "";
+  [0, 1, 2].forEach(f => {
+    const ox = 22 + f * 125, oy = 70, n = 5, w = 100, h = 140;
+    const P = (i, j) => {
+      const u = i / n, v = j / n;
+      const x = ox + u * w + Math.sin(v * 3 + f * 1.1) * 10 * f / 2;
+      const y = oy + v * h + Math.sin(u * 3.2 + f) * 8;
+      return [x, y];
+    };
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const a = P(i, j), b = P(i + 1, j), c = P(i, j + 1), d = P(i + 1, j + 1);
+      const shade = (0.15 + 0.5 * ((i + j + f) % 3) / 3).toFixed(2);
+      out += `<polygon points="${a} ${b} ${d}" fill="${B}" fill-opacity="${shade}" stroke="${B}" stroke-width="0.8"/>`;
+      out += `<polygon points="${a} ${d} ${c}" fill="${B}" fill-opacity="${(shade * 0.6).toFixed(2)}" stroke="${B}" stroke-width="0.8"/>`;
+    }
+    out += T(ox + 32, 250, "t = " + (f + 1));
+  });
+  out += `<path d="M126 140h12" stroke="${M}" stroke-width="1.5" marker-end="url(#ar)"/><path d="M251 140h12" stroke="${M}" stroke-width="1.5" marker-end="url(#ar)"/>`;
+  return out + T(22, 40, "Connected 4D mesh across frames", 'font-weight="600" fill="var(--ink)"');
+}
+
+/* 2. vortex of anisotropic Gaussian splats */
+function figVortex() {
+  let g = "";
+  for (let i = 0; i < 420; i++) {
+    const t = i / 420, y = 270 - t * 230, r = 8 + 105 * t * t + 7 * rnd(), a = t * 34 + rnd() * 2.2;
+    const x = 200 + Math.cos(a) * r, dz = Math.sin(a), yy = y + dz * 5;
+    const rx = 3 + 11 * t + 5 * rnd(), ry = 1.6 + 3 * rnd();
+    const ang = Math.atan2(-Math.sin(a) * .35, Math.cos(a)) * 57.3 + (rnd() - .5) * 30;
+    g += `<ellipse cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" transform="rotate(${ang.toFixed(0)} ${x.toFixed(1)} ${yy.toFixed(1)})" fill="${dz > 0 ? B : M}" opacity="${(0.12 + 0.42 * (dz + 1) / 2).toFixed(2)}"/>`;
+  }
+  return `<ellipse cx="200" cy="278" rx="60" ry="7" fill="${M}" opacity=".25"/><g filter="url(#soft)">${g}</g>
+    <path d="M30 70 l0 190" stroke="${M}" stroke-dasharray="3 4"/>${T(22, 292, "cameras on one side only")}`;
+}
+
+/* 3. avocado sensed by microwave and RGB */
+function figMicrowave() {
+  let w = "";
+  for (let k = 1; k <= 4; k++) w += `<path d="M${120 - k * 16} ${150 - k * 26} a${k * 30} ${k * 30} 0 0 1 0 ${k * 52}" fill="none" stroke="${B}" stroke-width="2" opacity="${(1 - k * 0.18).toFixed(2)}" transform="translate(${k * 14} 0)"/>`;
+  return `<rect x="30" y="122" width="34" height="56" rx="5" fill="${B}" opacity=".85"/>${T(47, 200, "microwave", 'text-anchor="middle"')}
+    ${w}
+    <path d="M250 85c40 0 55 45 55 85s-25 75-55 75-55-35-55-75 15-85 55-85z" fill="#5c7f3a" opacity=".9"/>
+    <path d="M250 105c28 0 38 35 38 65s-16 55-38 55-38-25-38-55 10-65 38-65z" fill="#c9d77a"/>
+    <circle cx="250" cy="185" r="22" fill="#7a5230"/>
+    <rect x="330" y="40" width="44" height="30" rx="5" fill="${I}" opacity=".8"/><circle cx="352" cy="55" r="9" fill="var(--soft)"/>${T(334, 92, "RGB")}
+    ${T(150, 280, "day 1 … day 13  →  freshness")}`;
+}
+
+/* 4. gradient projection: keep updates orthogonal to old-task subspace */
+function figGPM() {
+  return `<polygon points="70,200 250,230 340,170 160,140" fill="${M}" opacity=".25" stroke="${M}"/>
+    ${T(84, 250, "subspace of earlier tasks")}
+    <line x1="205" y1="185" x2="205" y2="66" stroke="${B}" stroke-width="3" marker-end="url(#arB)"/>
+    <line x1="205" y1="185" x2="290" y2="80" stroke="${M}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+    <line x1="290" y1="80" x2="205" y2="80" stroke="${M}" stroke-dasharray="2 4"/>
+    ${T(296, 78, "raw gradient")}${T(214, 120, "projected update")}
+    <g transform="translate(26 24)">${["video", "audio", "language"].map((m, i) => `<rect x="${i * 64}" y="0" width="58" height="22" rx="11" fill="var(--tag)"/><text x="${i * 64 + 29}" y="15" text-anchor="middle" font-size="11.5" font-family="Inter,sans-serif" fill="${B}">${m}</text>`).join("")}</g>`;
+}
+
+/* 5. same cortex at three parcellation resolutions */
+function figParc() {
+  let out = "";
+  [[6, "114"], [10, "314"], [15, "614"]].forEach(([k, lab], f) => {
+    const cx = 72 + f * 128, cy = 150, R = 50;
+    for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) {
+      const x = cx - R + (i + .5) * 2 * R / k, y = cy - R + (j + .5) * 2 * R / k;
+      if (((x - cx) / R) ** 2 + ((y - cy) / (R * .8)) ** 2 > 1) continue;
+      const s = 2 * R / k - 1.2;
+      out += `<rect x="${(x - s / 2).toFixed(1)}" y="${(y - s / 2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" rx="1" fill="${B}" opacity="${(0.25 + 0.6 * rnd()).toFixed(2)}"/>`;
+    }
+    out += `<text x="${cx}" y="${cy + 70}" text-anchor="middle" font-size="13" font-family="Inter,sans-serif" fill="var(--mute)">${lab} regions</text>`;
+  });
+  out += `<path d="M196 70 q-30 -26 -60 0" fill="none" stroke="${M}" stroke-width="1.5" marker-end="url(#ar)"/><path d="M204 70 q60 -30 116 0" fill="none" stroke="${M}" stroke-width="1.5" marker-end="url(#ar)"/>`;
+  return out + T(150, 36, "train once → transfer, no retraining");
+}
+
+const P = [
+ {id:"meshsplatting", fig:figMesh, cap:"Schematic: a connected mesh tracked across frames.",
+  title:"4D MeshSplatting: Dynamic Mesh Reconstruction from Multiview Videos", status:"In progress · unpublished",
+  meta:["Sep 2026 – present","University of Maryland","Advisor: Prof. Ming Lin"],
+  text:"Most 4D reconstruction methods represent a moving scene as a cloud of Gaussians. That renders well, but it gives no surface that graphics, simulation or animation tools can use. This project reconstructs connected, temporally coherent meshes of dynamic scenes directly from multiview video.",
+  pts:["Learn a 4D triangle soup with triangle splatting, then generate connected meshes from it and optimize them for temporal coherence across frames.",
+       "I built the end-to-end pipeline independently and run all of its experiments."],
+  res:"The full pipeline is working: it reconstructs connected, temporally coherent 4D meshes on the DiVa-360 and CMU Panoptic multiview datasets."},
+ {id:"tornado4d", fig:figVortex, cap:"Schematic: a vortex built from anisotropic Gaussians.",
+  title:"Tornado4D: Physics-Guided 4D Gaussian Reconstruction of a Laboratory Tornado", status:"Preprint · first author",
+  meta:["Nov 2025 – Oct 2026","University of Maryland","Advisor: Prof. Christopher Metzler"],
+  text:"Understanding how tornadoes evolve in space and time matters for preparing for them. We reconstruct the time-resolved 3D structure of a laboratory smoke tornado from sparse, one-sided synchronized videos. The problem is severely underconstrained: appearance depends on view, motion is non-rigid, and the unobserved side of the volume admits many geometries.",
+  pts:["Rotational airflow priors derived from the enclosure geometry (via CFD simulation) advect the Gaussian particles; visually supervised velocity residuals refine the motion.",
+       "The priors recover structure that no camera observes. I built the full pipeline independently."],
+  res:"On a held-out camera view, Tornado4D outperforms frame-by-frame 3DGS and video-based 4DGS in novel-view synthesis by a considerable margin.",
+  link:["Paper on arXiv","https://arxiv.org/abs/2611.31435"]},
+ {id:"microwave", fig:figMicrowave, cap:"Schematic: microwave and RGB sensing of the same fruit.",
+  title:"Microwave-Guided Auxiliary Modality Learning for Food Quality Assessment", status:"In progress · unpublished",
+  meta:["Sep 2026 – present","University of Maryland","Advisor: Prof. Ming Lin"],
+  text:"Microwave imaging senses changes inside produce that an RGB camera cannot see. We study auxiliary modality learning that uses microwave imaging alongside RGB images to assess fruit freshness.",
+  pts:["Preliminary experiments, with fellow students, on a small pilot dataset of 4 avocados observed over 13 days."],
+  res:"A CNN baseline reaches a prediction MAE of 1.33 days despite the very limited data."},
+ {id:"continual", fig:figGPM, cap:"Schematic: gradient projection keeps updates out of earlier tasks' subspace.",
+  title:"Continual Learning for Multimodal Brain Encoding", status:"In progress · unpublished",
+  meta:["Jun 2026 – present","Tsinghua University (remote)","Advisor: Dr. Kanglei Zhou"],
+  text:"Brain encoding models predict fMRI responses to naturalistic stimuli. We extend TRIBE v2 to learn continually: adapting to new subjects and to changing availability of video, audio and language inputs without forgetting what it has learned.",
+  pts:["I run the full experimental pipeline independently, with extensive benchmarks of continual learning methods on the Algonauts dataset."],
+  res:"Subspace-preserving gradient projection (GPM) was the most effective approach for cross-modal continual learning among the methods we evaluated."},
+ {id:"stvnn", fig:figParc, cap:"Schematic: one model applied at several parcellation resolutions.",
+  title:"Multiscale Spatiotemporal coVariance Neural Networks for fMRI", status:"Published · Asilomar 2026",
+  meta:["Jan 2025 – Aug 2025","University at Albany","Advisor: Prof. Saurabh Sihag"],
+  text:"Brain activity can be parcellated at many spatial resolutions, but most models are tied to one. Spatiotemporal coVariance neural networks (STVNNs) can be trained at one resolution and applied at others.",
+  pts:["I conducted the initial experiments independently: STVNNs forecasting resting-state BOLD activity from Human Connectome Project fMRI, parcellated with Schaefer atlases at several resolutions.",
+       "I trained at one resolution and transferred to the others without retraining; collaborators completed the project after my graduation."],
+  res:"Forecasting error grows as the parcellation becomes finer, a trend confirmed in the final paper.",
+  link:["Publication","publications.html#stvnn"]}
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const defs = `<defs><filter id="soft"><feGaussianBlur stdDeviation="0.7"/></filter>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--gray)"/></marker>
+  <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker></defs>`;
+document.getElementById("projects").innerHTML = P.map(p => `
+ <article class="proj" id="${esc(p.id)}">
+  <div class="figbox"><div class="fig"><svg viewBox="0 0 400 300" role="img" aria-label="${esc(p.cap)}">${defs}${p.fig()}</svg></div><div class="figcap">${esc(p.cap)}</div></div>
+  <div>
+   <span class="tag">${esc(p.status)}</span>
+   <h3>${esc(p.title)}</h3>
+   <div class="meta">${p.meta.map(m => `<span>${esc(m)}</span>`).join("")}</div>
+   <p>${esc(p.text)}</p>
+   <ul>${p.pts.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+   <p class="res"><b>Result so far.</b> ${esc(p.res)}</p>
+   ${p.link ? `<p style="margin-top:12px"><a href="${esc(p.link[1])}">${esc(p.link[0])} →</a></p>` : ""}
+  </div>
+ </article>`).join("");
+if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+}
+</script>
+</body>
+</html>
