@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yucheng Zhu</title>
+<meta name="description" content="Yucheng Zhu — M.S. student in Computer Science at the University of Maryland. Dynamic 3D/4D reconstruction, neural rendering, physics-informed vision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a researcher's page — calm, precise, generous whitespace, nothing decorative that isn't the work.
+   IDEA: the project page of a 3D vision paper: a figure on top, then results in plain prose.
+   PICTURE: a vortex built from anisotropic Gaussian splats, rising and widening — the Tornado4D subject drawn in its own primitive.
+   COLOUR and TYPE: white ground, ink, one deep blue (matching the CV); Source Serif 4 for titles, Inter for text.
+   LAYOUT: name and picture as one first screen; then research (unpublished work first), publications, education, contact; one column of reading text up to 760px. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1218);--ink:light-dark(#15181d,#e7eaee);--mute:light-dark(#5b6370,#9aa3af);
+  --line:light-dark(#e3e6ea,#262c35);--blue:light-dark(#2e5c8a,#7fb0e0);--soft:light-dark(#f3f6fa,#141a22);
+  --tag:light-dark(#e8eff7,#1b2633)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.2vw,52px)}
+h2{font-size:30px;margin-bottom:22px}
+h3{font-size:21px;line-height:1.25}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1120px;margin:auto;padding:12px max(4vw,16px);display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center}
+nav b{font-family:"Source Serif 4",Georgia,serif;font-size:18px;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 0}
+nav a:hover{color:var(--blue)}
+.wrap{max-width:1120px;margin:auto;padding:0 max(4vw,16px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(32px,5vw,72px) 0 clamp(28px,4vw,56px)}
+.role{font-size:18px;color:var(--mute);margin:14px 0 18px}
+.intro{max-width:560px;margin:0 0 22px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+.links a:hover{border-color:var(--blue);color:var(--blue)}
+.mail{font-size:14px;color:var(--mute);margin-top:12px}
+.fig{position:relative;aspect-ratio:1/1;max-height:520px;width:100%;border-radius:18px;background:radial-gradient(120% 90% at 50% 100%,var(--soft),var(--bg));overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:13px;color:var(--mute);margin-top:8px}
+section{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--line)}
+.lead{color:var(--mute);max-width:720px;margin:-8px 0 28px}
+.proj{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0}
+.meta{font-size:14px;color:var(--mute)}
+.meta div{margin-bottom:6px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--tag);color:var(--blue);margin-bottom:10px}
+.proj h3{margin-bottom:10px}
+.proj p{margin:0 0 12px;max-width:760px}
+.proj ul{margin:0 0 6px;padding-left:20px;max-width:760px}
+.proj li{margin-bottom:6px}
+.res{border-left:3px solid var(--blue);padding:8px 14px;background:var(--soft);border-radius:0 8px 8px 0;max-width:760px;margin:6px 0 0}
+.res b{color:var(--blue)}
+.pubs{list-style:none;padding:0;margin:0}
+.pubs li{padding:16px 0;border-top:1px solid var(--line);max-width:860px}
+.pubs li:first-child{border-top:0}
+.pt{font-weight:600}
+.pv{color:var(--mute);font-size:15px}
+.me{text-decoration:underline;text-decoration-thickness:1px}
+.edu{display:grid;gap:14px;max-width:860px}
+.edu>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px}
+.edu strong{grid-column:1}.edu em{grid-column:1;font-style:normal;color:var(--mute);font-size:15px}
+.edu span{grid-column:2;grid-row:1;color:var(--mute);font-size:15px;white-space:nowrap}
+@media(max-width:600px){.edu>div{grid-template-columns:minmax(0,1fr)}.edu span{grid-column:1;grid-row:auto}}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:14px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.fig{max-height:380px;aspect-ratio:4/3}.proj{grid-template-columns:minmax(0,1fr);gap:8px}.meta{display:flex;flex-wrap:wrap;gap:4px 16px}}
+@media(max-width:600px){nav a{font-size:14px}h2{font-size:26px}}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>Yucheng Zhu</b><a href="#research">Research</a><a href="#publications">Publications</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+
+<div class="wrap">
+<header class="hero">
+  <div>
+    <h1>Yucheng Zhu</h1>
+    <p class="role">M.S. in Computer Science, University of Maryland, College Park</p>
+    <p class="intro">I work on <strong>dynamic 3D/4D reconstruction</strong> and <strong>neural rendering</strong>: recovering how real scenes move and deform from video, using Gaussian and triangle splatting together with physical priors. I am applying to Ph.D. programs for Fall 2027.</p>
+    <div class="links">
+      <a href="mailto:yzhu1227@umd.edu">Email</a>
+      <a href="Yucheng_Zhu_CV.pdf">CV (PDF)</a>
+      <a href="https://arxiv.org/abs/2611.31435">Tornado4D on arXiv</a>
+      <a href="#research">Research</a>
+    </div>
+    <p class="mail">yzhu1227@umd.edu</p>
+  </div>
+  <div>
+    <div class="fig" role="img" aria-label="Illustration: a rising vortex drawn from anisotropic Gaussian splats"><svg id="vortex" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <p class="cap">A vortex drawn from anisotropic Gaussians, the primitive behind my reconstruction work.</p>
+  </div>
+</header>
+</div>
+
+<div class="wrap">
+<section id="research">
+  <h2>Research</h2>
+  <p class="lead">Current and recent projects. The first two are not yet published; this page records their methods, my role and the results so far.</p>
+  <div id="projects"></div>
+</section>
+
+<section id="publications">
+  <h2>Publications &amp; preprints</h2>
+  <ol class="pubs">
+    <li><div class="pt">Tornado4D: Physics-Guided 4D Gaussian Reconstruction of a Laboratory Tornado from Sparse One-Sided Videos</div>
+      <div><span class="me">Yucheng Zhu</span>, Maria J. Molina, Christopher Metzler</div>
+      <div class="pv">Preprint, arXiv:2611.31435, 2026 · <a href="https://arxiv.org/abs/2611.31435">arXiv</a></div></li>
+    <li><div class="pt">Transferability of Spatiotemporal coVariance Neural Networks for Multiscale fMRI Analysis</div>
+      <div>Saurabh Sihag, Andrea Cavallo, <span class="me">Yucheng Zhu</span>, Elvin Isufi, Gonzalo Mateos, Alejandro Ribeiro</div>
+      <div class="pv">60th Asilomar Conference on Signals, Systems, and Computers, 2026 · Invited paper, to appear</div></li>
+  </ol>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="edu">
+    <div><strong>University of Maryland, College Park</strong><em>M.S. in Computer Science · GPA 4.0/4.0</em><span>Sep 2025 – expected 2027</span></div>
+    <div><strong>University at Albany, SUNY</strong><em>B.S. in Computer Science · GPA 4.0/4.0, Dean’s List every semester</em><span>Aug 2023 – Aug 2025</span></div>
+    <div><strong>Southern University of Science and Technology</strong><em>Undergraduate study</em><span>Aug 2021 – Jun 2023</span></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p style="margin:0">Email: <a href="mailto:yzhu1227@umd.edu">yzhu1227@umd.edu</a> (yzhu1227@umd.edu)<br>Department of Computer Science, University of Maryland, College Park, MD</p>
+</section>
+</div>
+
+<footer><div class="wrap">Last updated December 2026.</div></footer>
+
+<script>
+{
+const P = [
+ {title:"4D MeshSplatting: Dynamic Mesh Reconstruction from Multiview Videos", status:"In progress · unpublished",
+  where:"University of Maryland", adv:"Advisor: Prof. Ming Lin", when:"Sep 2026 – present",
+  text:"Most 4D reconstruction methods represent a moving scene as a cloud of Gaussians, which renders well but gives no surface that graphics, simulation or animation tools can use. This project reconstructs connected, temporally coherent meshes of dynamic scenes directly from multiview video.",
+  pts:["Learn a 4D triangle soup with triangle splatting, then generate connected meshes from it and optimize them for temporal coherence across frames.",
+       "I built the end-to-end pipeline independently and run all of its experiments."],
+  res:"The full pipeline is working: it reconstructs connected, temporally coherent 4D meshes on the DiVa-360 and CMU Panoptic multiview datasets."},
+ {title:"Tornado4D: Physics-Guided 4D Gaussian Reconstruction of a Laboratory Tornado", status:"Preprint · arXiv:2611.31435",
+  where:"University of Maryland", adv:"Advisor: Prof. Christopher Metzler", when:"Nov 2025 – Oct 2026",
+  text:"Understanding how tornadoes evolve in space and time matters for preparing for them. We reconstruct time-resolved 3D structure of a laboratory smoke tornado from sparse, one-sided synchronized videos, a severely underconstrained problem: appearance depends on view, motion is non-rigid, and the unobserved side of the volume admits many geometries.",
+  pts:["Rotational airflow priors derived from the enclosure geometry (via CFD simulation) advect the Gaussian particles; visually supervised velocity residuals refine the motion.",
+       "The priors recover structure that no camera observes. I built the full pipeline independently and am first author."],
+  res:"On a held-out camera view, Tornado4D outperforms frame-by-frame 3DGS and video-based 4DGS in novel-view synthesis by a considerable margin.",
+  link:["Paper on arXiv","https://arxiv.org/abs/2611.31435"]},
+ {title:"Microwave-Guided Auxiliary Modality Learning for Food Quality Assessment", status:"In progress · unpublished",
+  where:"University of Maryland", adv:"Advisor: Prof. Ming Lin", when:"Sep 2026 – present",
+  text:"Microwave imaging senses changes inside produce that RGB cameras cannot see. We study auxiliary modality learning that uses microwave imaging alongside RGB images to assess fruit freshness.",
+  pts:["Preliminary experiments, with fellow students, on a small pilot dataset of 4 avocados observed over 13 days."],
+  res:"A CNN baseline reaches a prediction MAE of 1.33 days despite the very limited data."},
+ {title:"Continual Learning for Multimodal Brain Encoding", status:"In progress · unpublished",
+  where:"Tsinghua University (remote)", adv:"Advisor: Dr. Kanglei Zhou", when:"Jun 2026 – present",
+  text:"Brain encoding models predict fMRI responses to naturalistic stimuli. We extend TRIBE v2 to learn continually: adapting to new subjects and to changing availability of video, audio and language inputs without forgetting.",
+  pts:["I run the full experimental pipeline independently, with extensive benchmarks of continual learning methods on the Algonauts dataset."],
+  res:"Subspace-preserving gradient projection (GPM) was the most effective approach for cross-modal continual learning among the methods we evaluated."},
+ {title:"Multiscale Spatiotemporal coVariance Neural Networks for fMRI", status:"Published · Asilomar 2026",
+  where:"University at Albany", adv:"Advisor: Prof. Saurabh Sihag", when:"Jan 2025 – Aug 2025",
+  text:"Brain activity can be parcellated at many spatial resolutions, but most models are tied to one. Spatiotemporal coVariance neural networks (STVNNs) can be trained at one resolution and applied at others.",
+  pts:["I conducted the initial experiments independently: STVNNs forecasting resting-state BOLD activity from Human Connectome Project fMRI, parcellated with Schaefer atlases at several resolutions.",
+       "I trained at one resolution and transferred to others without retraining; collaborators completed the project after my graduation."],
+  res:"Forecasting error grows as the parcellation becomes finer, a trend confirmed in the final paper."}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("projects").innerHTML = P.map(p => `
+ <article class="proj">
+  <div class="meta"><div>${esc(p.when)}</div><div>${esc(p.where)}</div><div>${esc(p.adv)}</div></div>
+  <div>
+   <span class="tag">${esc(p.status)}</span>
+   <h3>${esc(p.title)}</h3>
+   <p>${esc(p.text)}</p>
+   <ul>${p.pts.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+   <p class="res"><b>Result so far.</b> ${esc(p.res)}</p>
+   ${p.link ? `<p style="margin-top:10px"><a href="${esc(p.link[1])}">${esc(p.link[0])}</a></p>` : ""}
+  </div>
+ </article>`).join("");
+
+/* vortex of Gaussian splats: a helix whose radius widens with height */
+const svg = document.getElementById("vortex");
+let g = "", n = 520, seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < n; i++) {
+  const t = i / n, y = 352 - t * 290;
+  const r = 12 + 110 * t * t + 9 * rnd();
+  const a = t * 34 + rnd() * 2.2;
+  const x = 200 + Math.cos(a) * r, depth = Math.sin(a);
+  const rx = 4 + 13 * t + 6 * rnd(), ry = 2 + 3.5 * rnd();
+  const ang = (Math.atan2(-Math.sin(a) * 0.35, Math.cos(a)) * 180 / Math.PI) + (rnd() - .5) * 30;
+  const op = (0.12 + 0.42 * (depth + 1) / 2).toFixed(2);
+  const col = depth > 0 ? "var(--blue)" : "var(--mute)";
+  g += `<ellipse cx="${x.toFixed(1)}" cy="${(y + depth * 6).toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" transform="rotate(${ang.toFixed(0)} ${x.toFixed(1)} ${(y + depth * 6).toFixed(1)})" fill="${col}" opacity="${op}"/>`;
+}
+svg.innerHTML = `<defs><filter id="soft"><feGaussianBlur stdDeviation="0.8"/></filter></defs>
+ <ellipse cx="200" cy="368" rx="70" ry="9" fill="var(--mute)" opacity=".18"/>
+ <g filter="url(#soft)">${g}</g>`;
+}
+</script>
+</body>
+</html>
