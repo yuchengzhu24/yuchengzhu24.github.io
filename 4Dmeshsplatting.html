@@ -15,13 +15,6 @@
 <figure class="hero"><video src="meshsplatting/basketball_orbit.mp4" poster="meshsplatting/basketball_orbit_poster.jpg" autoplay muted loop playsinline></video>
 <figcaption>Novel views of a dynamic scene (CMU Panoptic, <em>basketball</em>). Left: our rendering. Right: our reconstructed triangle mesh, shown with shaded normals. The camera orbits while the motion plays.</figcaption></figure>
 
-<div class="stats">
-  <div><b>28.65 dB</b><span>PSNR on 4 held-out cameras</span></div>
-  <div><b>+0.8 dB</b><span>over static per-frame MeshSplatting</span></div>
-  <div><b>23.7°</b><span>normal error, down from 25.5°</span></div>
-  <div><b>3</b><span>sequences: Panoptic and DiVa-360</span></div>
-</div>
-
 <section class="two">
   <div><h2>Overview</h2>
   <p>MeshSplatting reconstructs a <em>static</em> scene as an opaque, connected triangle mesh through differentiable rasterization, so the result drops straight into standard graphics engines. This project extends it to <em>dynamic</em> scenes. From synchronized multi-view video, I reconstruct a time-varying triangle mesh that renders novel views of every frame and stays a clean surface over time.</p>
@@ -41,9 +34,9 @@
 </section>
 
 <section><h2>Results</h2>
-<p class="note2">CMU Panoptic <em>basketball</em>, 30 frames, 27 training and 4 held-out cameras. Metrics are averaged over all frames and held-out cameras, foreground only; the static row is frame 0 only.</p>
-<div class="scroll"><table class="num"><thead><tr><th>Method</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>Normal err. ↓</th></tr></thead><tbody><tr><td>Static MeshSplatting (frame 0 only)</td><td>27.85</td><td>0.940</td><td>0.061</td><td>25.5°</td></tr><tr><td>Ours: HexPlane deformation</td><td>28.35</td><td>0.945</td><td>0.069</td><td>–</td></tr><tr><td>+ frame curriculum + per-triangle rigidity</td><td>28.46</td><td>0.947</td><td>0.063</td><td>29.5°</td></tr><tr><td>+ normal prior</td><td>28.48</td><td>0.947</td><td>0.064</td><td>24.2°</td></tr><tr class=best><td>+ normal prior + dynamic colour (final)</td><td>28.65</td><td>0.948</td><td>0.063</td><td>23.7°</td></tr></tbody></table></div>
-<p class="note2">Normal err.: median angle between rendered normals and the Metric3D monocular normal prior. Repeat-run noise is about 0.16 dB.</p>
+<p class="note2">CMU Panoptic <em>basketball</em>, 30 frames, 27 training and 4 held-out cameras. Metrics are foreground only, over the 4 held-out cameras.</p>
+<div class="scroll"><table class="num"><thead><tr><th>Method</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>Normal err. ↓</th></tr></thead><tbody><tr><td>Static MeshSplatting, frame 0 only †</td><td>27.85</td><td>0.940</td><td>0.061</td><td>25.5°</td></tr><tr><td>Ours: HexPlane deformation</td><td>28.35</td><td>0.945</td><td>0.069</td><td>–</td></tr><tr><td>+ frame curriculum + per-triangle rigidity</td><td>28.46</td><td>0.947</td><td>0.063</td><td>29.5°</td></tr><tr><td>+ normal prior</td><td>28.48</td><td>0.947</td><td>0.064</td><td>24.2°</td></tr><tr class=best><td>+ normal prior + dynamic colour (final)</td><td>28.65</td><td>0.948</td><td>0.063</td><td>23.7°</td></tr></tbody></table></div>
+<p class="note2">† Static MeshSplatting is evaluated on frame 0 only, while every 4D MeshSplatting row is averaged over all 30 frames, so it is a reference point rather than a like-for-like comparison.<br>Normal err.: median angle between rendered normals and the Metric3D monocular normal prior. Repeat-run noise is about 0.16 dB.</p>
 <div class="two">
   <div><h3 class="h3s">Same final configuration on other sequences</h3>
   <div class="scroll"><table class="num"><thead><tr><th>Sequence</th><th>Frames</th><th>PSNR</th><th>SSIM</th><th>LPIPS</th></tr></thead><tbody><tr><td>Panoptic basketball</td><td>0–29</td><td>28.65</td><td>0.948</td><td>0.063</td></tr><tr><td>DiVa-360 blue_car</td><td>0–29</td><td>30.65</td><td>0.965</td><td>0.038</td></tr><tr><td>DiVa-360 flip_book</td><td>220–249</td><td>24.18</td><td>0.887</td><td>0.178</td></tr></tbody></table></div></div>

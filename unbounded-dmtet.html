@@ -14,13 +14,6 @@
 <figure class="hero"><video src="garden/garden_orbit_color.mp4" poster="garden/garden_orbit_color_poster.jpg" autoplay muted loop playsinline></video>
 <figcaption>The Mip-NeRF 360 <em>garden</em> scene as a textured triangle mesh, rendered along a smooth orbit. None of these frames is a training or test view.</figcaption></figure>
 
-<div class="stats">
-  <div><b>4.17 M</b><span>triangles, 2.09 M vertices</span></div>
-  <div><b>16384²</b><span>baked colour texture</span></div>
-  <div><b>2048²</b><span>SH texture for view-dependent colour</span></div>
-  <div><b>Standard</b><span>rasterization, no neural network at render time</span></div>
-</div>
-
 <section class="two">
   <div><h2>Overview</h2>
   <p><strong>nvdiffrec reconstructs a single object from masked multi-view images on a dense DMTet grid; this project extends it to unbounded real-world scenes.</strong> The core change is to the DMTet representation: a sparse narrow band keeps memory proportional to surface area rather than volume. Depth-derived pseudo-masks replace the object masks.</p>
