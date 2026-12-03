@@ -1,69 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yucheng Zhu</title>
-<meta name="description" content="Yucheng Zhu — M.S. student in Computer Science at the University of Maryland. Dynamic 3D/4D reconstruction, neural rendering, physics-informed vision.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yucheng Zhu</title><meta name="description" content="Yucheng Zhu — M.S. student in Computer Science at the University of Maryland. Dynamic 3D/4D reconstruction and neural rendering."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
 <body>
-<header class="top"><div class="bar">
-  <a class="brand" href="index.html">Yucheng Zhu</a>
-  <nav class="tabs"><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="Yucheng_Zhu_CV.pdf">CV</a></nav>
-</div></header>
-
-<main><div class="col">
-  <section class="intro">
-    <h1>Yucheng Zhu</h1>
-    <p class="bio">M.S. student in Computer Science at the University of Maryland, College Park. I work on <strong>dynamic 3D/4D reconstruction</strong> and <strong>neural rendering</strong>, recovering how real scenes move and deform from video with Gaussian and triangle splatting and physical priors. I am applying to Ph.D. programs for Fall 2027.</p>
-    <div class="social">
-      <a href="mailto:yzhu1227@umd.edu">Email</a><span>yzhu1227@umd.edu</span>
-      <a href="https://github.com/yuchengzhu24">GitHub</a>
-      <a href="https://arxiv.org/abs/2611.31435">arXiv</a>
-      <a href="Yucheng_Zhu_CV.pdf">CV (PDF)</a>
-    </div>
-  </section>
-
-  <section class="block">
-    <h2>Research</h2>
-    <div id="rlist"></div>
-    <a class="more" href="research.html">Details →</a>
-  </section>
-
-  <section class="block">
-    <h2>Publications</h2>
-    <a class="item" href="publications.html#tornado4d"><span class="it">Tornado4D: Physics-Guided 4D Gaussian Reconstruction of a Laboratory Tornado from Sparse One-Sided Videos</span><span class="is">Y. Zhu, M. J. Molina, C. Metzler · arXiv preprint</span><span class="iw">2026</span></a>
-    <a class="item" href="publications.html#stvnn"><span class="it">Transferability of Spatiotemporal coVariance Neural Networks for Multiscale fMRI Analysis</span><span class="is">S. Sihag, A. Cavallo, Y. Zhu, et al. · Asilomar 2026, invited paper</span><span class="iw">2026</span></a>
-    <a class="more" href="publications.html">All publications →</a>
-  </section>
-
-  <section class="block">
-    <h2>Education</h2>
-    <div class="item" style="cursor:default"><span class="it">University of Maryland, College Park</span><span class="is">M.S. in Computer Science · GPA 4.0/4.0</span><span class="iw">2025 – 2027</span></div>
-    <div class="item" style="cursor:default"><span class="it">University at Albany, SUNY</span><span class="is">B.S. in Computer Science · GPA 4.0/4.0</span><span class="iw">2023 – 2025</span></div>
-    <div class="item" style="cursor:default"><span class="it">Southern University of Science and Technology</span><span class="is">Undergraduate study</span><span class="iw">2021 – 2023</span></div>
-  </section>
-</div></main>
-
-<footer><span>© Yucheng Zhu 2026</span><span><a href="mailto:yzhu1227@umd.edu">Email</a> · <a href="https://github.com/yuchengzhu24">GitHub</a></span></footer>
-
-<script>
-{
-const R = [
-  ["meshsplatting","4D MeshSplatting: Dynamic Mesh Reconstruction from Multiview Videos","In progress · with Prof. Ming Lin, UMD","2026 –"],
-  ["tornado4d","Tornado4D: Physics-Guided 4D Gaussian Reconstruction of a Laboratory Tornado","Preprint, first author · with Prof. Christopher Metzler, UMD","2025 – 2026"],
-  ["microwave","Microwave-Guided Auxiliary Modality Learning for Food Quality","In progress · with Prof. Ming Lin, UMD","2026 –"],
-  ["continual","Continual Learning for Multimodal Brain Encoding","In progress · with Dr. Kanglei Zhou, Tsinghua University","2026 –"],
-  ["stvnn","Multiscale Spatiotemporal coVariance Neural Networks for fMRI","Published, Asilomar 2026 · with Prof. Saurabh Sihag, UAlbany","2025"]
-];
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("rlist").innerHTML = R.map(([id,t,s,w]) =>
-  `<a class="item" href="research.html#${esc(id)}"><span class="it">${esc(t)}</span><span class="is">${esc(s)}</span><span class="iw">${esc(w)}</span></a>`).join("");
-}
-</script>
-</body>
-</html>
+<header class="top"><div class="bar"><a class="brand" href="index.html">Yucheng Zhu</a>
+<nav class="tabs"><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="Yucheng_Zhu_CV.pdf">CV</a></nav></div></header>
+<main class="home">
+<aside class="profile">
+  <h1>Yucheng Zhu</h1>
+  <p class="role">M.S. in Computer Science<br>University of Maryland, College Park</p>
+  <p class="bio">I work on <strong>dynamic 3D/4D reconstruction</strong> and <strong>neural rendering</strong>: recovering how real scenes move and deform from video, with Gaussian and triangle splatting and physical priors.</p>
+  <p class="note">Applying to Ph.D. programs for Fall 2027.</p>
+  <div class="links"><a href="mailto:yzhu1227@umd.edu">Email</a><a href="Yucheng_Zhu_CV.pdf">CV</a><a href="https://github.com/yuchengzhu24">GitHub</a><a href="https://arxiv.org/abs/2611.31435">arXiv</a></div>
+  <p class="addr">yzhu1227@umd.edu</p>
+  <h2 class="small">Education</h2>
+  <dl class="edu">
+    <dt>University of Maryland</dt><dd>M.S. Computer Science · 4.0 · 2025–27</dd>
+    <dt>University at Albany, SUNY</dt><dd>B.S. Computer Science · 4.0 · 2023–25</dd>
+    <dt>SUSTech</dt><dd>Undergraduate study · 2021–23</dd>
+  </dl>
+</aside>
+<div class="lists">
+  <section><div class="sh"><h2>Research</h2><a href="research.html">All projects →</a></div><div class="rows"><a class="row" href="meshsplatting.html"><span class="rt">4D MeshSplatting</span><span class="rs">Connected, temporally coherent meshes of dynamic scenes, reconstructed from multiview video via 4D triangle splatting.</span><span class="rm"><span class="dot live"></span>In progress · 2026 –</span></a><a class="row" href="tornado4d.html"><span class="rt">Tornado4D</span><span class="rs">Time-resolved 3D reconstruction of a laboratory smoke tornado from sparse, one-sided videos, guided by rotational airflow priors.</span><span class="rm"><span class="dot"></span>Preprint · 2025 – 2026</span></a><a class="row" href="microwave.html"><span class="rt">Microwave food quality</span><span class="rs">Using microwave imaging alongside RGB to assess fruit freshness from very little data.</span><span class="rm"><span class="dot live"></span>In progress · 2026 –</span></a><a class="row" href="continual.html"><span class="rt">Continual brain encoding</span><span class="rs">Extending TRIBE v2 to adapt to new subjects and changing video, audio and language inputs without forgetting.</span><span class="rm"><span class="dot live"></span>In progress · 2026 –</span></a><a class="row" href="stvnn.html"><span class="rt">Multiscale STVNNs</span><span class="rs">Training a spatiotemporal coVariance neural network at one brain parcellation and transferring it to others without retraining.</span><span class="rm"><span class="dot"></span>Published · 2025</span></a></div></section>
+  <section><div class="sh"><h2>Publications</h2><a href="publications.html">All →</a></div><div class="rows"><a class="row prow" href="publications.html#tornado4d"><span class="rt">Tornado4D: Physics-Guided 4D Gaussian Reconstruction of a Laboratory Tornado from Sparse One-Sided Videos</span><span class="rs"><span class="me">Yucheng Zhu</span>, Maria J. Molina, Christopher Metzler</span><span class="rm">arXiv preprint, 2026</span></a><a class="row prow" href="publications.html#stvnn"><span class="rt">Transferability of Spatiotemporal coVariance Neural Networks for Multiscale fMRI Analysis</span><span class="rs">Saurabh Sihag, Andrea Cavallo, <span class="me">Yucheng Zhu</span>, Elvin Isufi, Gonzalo Mateos, Alejandro Ribeiro</span><span class="rm">Asilomar 2026 · invited paper</span></a></div></section>
+</div>
+</main>
+<footer><span>© Yucheng Zhu 2026</span><span><a href="mailto:yzhu1227@umd.edu">yzhu1227@umd.edu</a> · <a href="https://github.com/yuchengzhu24">GitHub</a></span></footer>
+</body></html>
