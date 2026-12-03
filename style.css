@@ -111,7 +111,7 @@ h2.small{font-size:17px;margin:26px 0 8px;padding-bottom:6px;border-bottom:1px s
 .rich{padding-top:14px}
 .rhead{max-width:900px}
 .rhead h1{margin:10px 0 8px;font-size:clamp(28px,3.6vw,40px)}
-.sub{color:var(--mute);margin:0 0 4px;font-size:15px}
+.sub{color:var(--mute);margin:0 0 20px;font-size:15px}
 .sub2{margin:0 0 20px;font-size:15px}
 .rich figure{margin:0 0 18px}
 .rich video,.rich figure img{display:block;width:100%;height:auto;border-radius:10px;background:#000}
