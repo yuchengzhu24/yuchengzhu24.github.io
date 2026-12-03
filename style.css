@@ -166,6 +166,8 @@ table.num tr.ref td{color:var(--mute)}
 .legend{display:flex;gap:16px;font-size:13.5px;color:var(--mute);margin-bottom:4px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .dot-b{background:var(--blue)}.dot-g{border:2px solid var(--gray)}
+.evalcol{max-width:640px;margin-bottom:18px}
+details.more summary{cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0 8px}
 details.tech summary{cursor:pointer;list-style:none}
 details.tech summary::-webkit-details-marker{display:none}
 details.tech summary h2{display:inline}

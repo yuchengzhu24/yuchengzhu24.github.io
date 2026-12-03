@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unbounded DMTet · Yucheng Zhu</title><meta name="description" content="Extending nvdiffrec&#x27;s DMTet-based mesh reconstruction from single masked objects to unbounded real-world scenes with a sparse narrow band; a 4.17 M-triangle textured mesh of Mip-NeRF 360 garden."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><div class="bar"><a class="brand" href="index.html">Yucheng Zhu</a>
+<nav class="tabs"><a href="research.html" aria-current=page>Research</a><a href="publications.html">Publications</a><a href="Yucheng_Zhu_CV.pdf">CV</a></nav></div></header>
+<main class="wide"><nav class="crumb"><a href="research.html">Research</a> / Unbounded DMTet</nav>
+<article class="rich">
+<header class="rhead">
+  <span class="tag">Work in progress · independent project</span>
+  <h1>Unbounded DMTet: Textured Mesh Reconstruction of Real-World Scenes with a Sparse Narrow Band</h1>
+  <p class="sub">Yucheng Zhu · independent project, University of Maryland (UMD GPU resources) · Nov 2026 – present</p>
+</header>
+<figure class="hero"><video src="garden/garden_orbit_color.mp4" poster="garden/garden_orbit_color_poster.jpg" autoplay muted loop playsinline></video>
+<figcaption>The Mip-NeRF 360 <em>garden</em> scene as a textured triangle mesh, rendered along a smooth orbit. None of these frames is a training or test view.</figcaption></figure>
+
+<div class="stats">
+  <div><b>4.17 M</b><span>triangles, 2.09 M vertices</span></div>
+  <div><b>16384²</b><span>baked colour texture</span></div>
+  <div><b>2048²</b><span>SH texture for view-dependent colour</span></div>
+  <div><b>Standard</b><span>rasterization, no neural network at render time</span></div>
+</div>
+
+<section class="two">
+  <div><h2>Overview</h2>
+  <p><strong>nvdiffrec reconstructs a single object from masked multi-view images on a dense DMTet grid; this project extends it to unbounded real-world scenes.</strong> The core change is to the DMTet representation: a sparse narrow band keeps memory proportional to surface area rather than volume. Depth-derived pseudo-masks replace the object masks.</p>
+  <p>I reconstruct the unbounded Mip-NeRF 360 <em>garden</em> scene as <strong>an ordinary triangle mesh with image textures</strong>, which renders in any standard graphics pipeline with no neural network at render time.</p>
+  <p>The surface is extracted from a sparse narrow-band DMTet with a learned SDF, guided by a VGGT monocular depth prior. It is then UV-unwrapped and baked into textures, and the textures and vertex positions are refined together by differentiable rasterization (nvdiffrast). Because the surface comes from an SDF, fine structure such as the gaps between the table's planks is carved into the geometry itself.</p></div>
+  <div><h2>Pipeline</h2>
+  <ol class="steps"><li><b>Pass 1.</b> Sparse narrow-band DMTet with a dense-grid SDF field, neural colour and a VGGT depth prior; extract the mesh.</li>
+  <li><b>Unwrap and bake.</b> xatlas run in parallel over 256 equal-area pieces; bake the neural colour into textures.</li>
+  <li><b>Stage A.</b> Optimize texels and vertex positions together, with a small SH texture for highlights.</li>
+  <li><b>Stage B.</b> Lock the vertices and fit a 2048², degree-2 SH texture for view-dependent colour.</li></ol></div>
+</section>
+
+<section><h2>Geometry</h2>
+<p>Grey shading of the geometry alone, rendered from the same cameras for both methods.</p>
+<figure><video src="garden/garden_orbit_geometry_ours_vs_meshsplatting.mp4" poster="garden/garden_orbit_geometry_ours_vs_meshsplatting_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+<figcaption>Same orbit, geometry only: ours (left) and MeshSplatting (right).</figcaption></figure>
+<figure class="light"><img src="garden/tabletop_closeup_geometry.jpg" alt="Tabletop geometry close-up, ours vs MeshSplatting" loading="lazy"><figcaption>Tabletop close-up, geometry only. The plank gaps are carved into our mesh.</figcaption></figure>
+</section>
+
+<section><h2>Compare on test views</h2>
+<p class="note2">Drag across the image to compare. Four of the 24 held-out test views.</p>
+<div class="cmp-ctl"><div class="seg" role="group" aria-label="Test view"><button type="button" data-v="0" aria-pressed=false>View 0</button><button type="button" data-v="5" aria-pressed=true>View 5</button><button type="button" data-v="12" aria-pressed=false>View 12</button><button type="button" data-v="19" aria-pressed=false>View 19</button></div>
+<div class="seg" role="group" aria-label="Comparison"><button type="button" data-m="gt" aria-pressed="true">Ours vs ground truth</button><button type="button" data-m="ms" aria-pressed="false">Ours vs MeshSplatting</button><button type="button" data-m="geo" aria-pressed="false">Geometry</button></div></div>
+<div class="cmp" id="cmp"><img id="cB" alt="" src="garden/views/gt_00005.jpg"><img id="cA" alt="" src="garden/views/ours_00005.jpg">
+<div class="cmp-line" id="cL"></div><span class="cmp-lab l" id="lA">Ours</span><span class="cmp-lab r" id="lB">Ground truth</span>
+<input type="range" id="cR" min="0" max="100" value="50" aria-label="Comparison divider position"></div>
+</section>
+
+<section><h2>Evaluation</h2>
+<p>I evaluate under MeshSplatting's exact protocol: the same 24 held-out test views of <em>garden</em>, byte-identical ground truth and MeshSplatting's own <code>metrics.py</code>. The final textured mesh reaches 21.91 dB PSNR (MeshSplatting, our run: 24.71 dB); the gap comes mostly from the distant background.</p>
+<div class="evalcol">
+  <table class="num"><thead><tr><th>Mesh size</th><th>Triangles</th><th>Vertices</th></tr></thead><tbody>
+  <tr><td>Ours</td><td>4,173,418</td><td>2,088,337</td></tr><tr><td>MeshSplatting</td><td>5,155,816</td><td>2,748,499</td></tr></tbody></table>
+  <p class="note2">Ours also carries a 16384² diffuse texture and a 2048² degree-2 SH texture.</p>
+  <details class="more"><summary>Full metrics</summary>
+  <div class="scroll"><table class="num"><thead><tr><th>Method</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead><tbody><tr><td>Pass-1 mesh, neural colour</td><td>21.00</td><td>0.541</td><td>0.398</td></tr><tr><td>Pass 2: neural colour + geometry refinement</td><td>21.44</td><td>0.585</td><td>0.351</td></tr><tr><td>Baked texture, diffuse-only stage A</td><td>21.96</td><td>0.630</td><td>0.289</td></tr><tr class=best><td>Baked texture, SH texture in stage A (final)</td><td>21.91</td><td>0.638</td><td>0.277</td></tr><tr class=ref><td>MeshSplatting (reference, our run)</td><td>24.71</td><td>0.769</td><td>0.224</td></tr></tbody></table></div>
+  <p class="note2">Images_4 at 1297×840; every 8th image held out. The MeshSplatting row is our run of its public code (its paper reports 24.70 dB).</p></details>
+</div>
+<figure class="light"><img src="garden/tabletop_closeup_ours_meshsplatting_gt.jpg" alt="Tabletop colour close-up: ours, MeshSplatting, ground truth" loading="lazy"><figcaption>Tabletop crop of test view 5: ours | MeshSplatting | ground truth.</figcaption></figure>
+</section>
+
+<section class="two">
+  <div><h2>What made the textures sharp</h2>
+  <ul><li><strong>Blur comes from geometry error.</strong> A height error of a few millimetres shifts the texture differently in each view, and averaging over views blurs it. Letting the vertices move during texture optimization fixes this.</li>
+  <li><strong>Highlights pull the geometry.</strong> The metal disc on the table has a moving highlight; with diffuse colour only, free vertices bent the surface to imitate it. A small, low-degree SH texture in stage A keeps the highlight in the colour and the geometry correct.</li>
+  <li><strong>Smoothing must scale with vertex count.</strong> nvdiffrec averages its Laplacian regularizer over vertices, so on a 2.09 M-vertex mesh it must be about 36× stronger, or the tabletop crumples into shards.</li>
+  <li>Restricting vertex motion to the normal direction did <em>not</em> help.</li></ul></div>
+  <div><h2>Limitations</h2>
+  <ul><li>The distant background (house, wall, far foliage) is blurrier than near the table, because the first-stage geometry there is coarse.</li>
+  <li>One scene so far. This is work in progress.</li></ul></div>
+</section>
+
+<section><details class="tech"><summary><h2>Technical details: what I changed in nvdiffrec</h2></summary>
+<p>NVIDIA's nvdiffrec (CVPR 2022) was designed for single objects: it needs a foreground mask for every image, a small bounding box, and a <strong>dense</strong> DMTet grid whose memory grows with the cube of the resolution. It cannot run as is on an unbounded outdoor scene. All changes are kept as a patch against NVlabs/nvdiffrec commit abf3a34.</p>
+<div class="two">
+<div><h3 class="h3s">Unbounded real scenes</h3><ul>
+<li>A scene converter aligns the COLMAP scene to a z-up frame and defines a flat 7.2 × 7.2 × 2.0 reconstruction box.</li>
+<li><strong>Pseudo-masks from depth:</strong> VGGT depth labels each pixel <em>inside</em>, <em>carve</em> (free space) or <em>ignore</em>, replacing object masks.</li>
+<li>A new dataset class with depth, normal and normal-consistency losses.</li></ul>
+<h3 class="h3s">Sparse narrow-band DMTet (core change)</h3><ul>
+<li>A cube lattice with a Kuhn split (6 tetrahedra per cube), so any set of cubes forms a valid tet mesh.</li>
+<li>Tetrahedra exist only in a <strong>narrow band around the surface</strong>; elsewhere each lattice vertex keeps a 1-byte sign. Memory scales with surface area, not volume.</li>
+<li>The band is rebuilt periodically and follows the surface; surviving vertices keep parameters and Adam moments.</li>
+<li>The SDF comes from a dense-grid encoder plus a small MLP, evaluated only on band vertices.</li></ul></div>
+<div><h3 class="h3s">Pass-1 shading</h3><ul><li>Spherical-harmonics view-dependent colour instead of PBR with an environment light, with a geometry-first mode and coarse-to-fine colour training.</li></ul>
+<h3 class="h3s">Baking at scene scale</h3><ul>
+<li>xatlas did not finish the 4.17 M-face mesh in 77 minutes; splitting into 256 equal-area pieces and unwrapping in parallel takes 1.5 minutes on 24 cores. A radial warp gives the area around the table more texels.</li>
+<li>The single-call 16384² bake overflowed nvdiffrast's 32-bit indexing, so the UV square is rasterized in 4096² tiles.</li>
+<li>An SH-coefficient texture in UV space adds view-dependent colour.</li></ul>
+<h3 class="h3s">Tooling</h3><ul><li>A live viser viewer during training; full checkpoints and resume; coordinate transforms to MeshSplatting's frame so both meshes render from the same cameras.</li></ul></div>
+</div></details></section>
+
+<section><h2>Credits</h2>
+<p class="refs">Dataset: Mip-NeRF 360 (Barron et al., CVPR 2022), scene <em>garden</em>. Built on nvdiffrec / DMTet (NVIDIA) and nvdiffrast; depth prior from VGGT. MeshSplatting renders and geometry come from my run of the authors' public code.</p></section>
+</article>
+<nav class="pager"><a class="pv" href="meshsplatting.html"><small>← Previous</small>4D MeshSplatting</a><a class="nx" href="tornado4d.html"><small>Next →</small>Tornado4D</a></nav></main>
+<script>
+{
+const A="garden/views/", P={"0":[20.09,21.51],"5":[21.14,24.02],"12":[23.13,25.10],"19":[23.94,26.26]};
+let v=5, m="gt";
+const cA=document.getElementById("cA"), cB=document.getElementById("cB"), R=document.getElementById("cR"),
+      L=document.getElementById("cL"), lA=document.getElementById("lA"), lB=document.getElementById("lB");
+const pad=n=>String(n).padStart(5,"0");
+function show(){
+  const a = m==="geo" ? "geoours" : "ours", b = m==="gt" ? "gt" : (m==="ms" ? "ms" : "geoms");
+  cA.src=A+a+"_"+pad(v)+".jpg"; cB.src=A+b+"_"+pad(v)+".jpg";
+  lA.textContent = m==="geo" ? "Ours (geometry)" : "Ours";
+  lB.textContent = m==="gt" ? "Ground truth" : (m==="ms" ? "MeshSplatting" : "MeshSplatting (geometry)");
+  cA.alt = lA.textContent+", test view "+v; cB.alt = lB.textContent+", test view "+v;
+}
+function cut(){ const x=R.value; cA.style.clipPath="inset(0 "+(100-x)+"% 0 0)"; L.style.left=x+"%"; }
+R.addEventListener("input",cut);
+document.querySelectorAll("[data-v]").forEach(btn=>btn.addEventListener("click",()=>{v=+btn.dataset.v;document.querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-pressed",x===btn));show();}));
+document.querySelectorAll("[data-m]").forEach(btn=>btn.addEventListener("click",()=>{m=btn.dataset.m;document.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===btn));show();}));
+show(); cut();
+}
+</script>
+<footer><span>© Yucheng Zhu 2026</span><span><a href="mailto:yzhu1227@umd.edu">yzhu1227@umd.edu</a> · <a href="https://github.com/yuchengzhu24">GitHub</a></span></footer>
+</body></html>
