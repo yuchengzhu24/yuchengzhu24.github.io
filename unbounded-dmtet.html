@@ -3,7 +3,7 @@
 <title>Unbounded DMTet · Yucheng Zhu</title><meta name="description" content="Extending nvdiffrec&#x27;s DMTet-based mesh reconstruction from single masked objects to unbounded real-world scenes with a sparse narrow band; a 4.17 M-triangle textured mesh of Mip-NeRF 360 garden."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
 <body>
 <header class="top"><div class="bar"><a class="brand" href="index.html">Yucheng Zhu</a>
-<nav class="tabs"><a href="research.html" aria-current=page>Research</a><a href="publications.html">Publications</a><a href="Yucheng_Zhu_CV.pdf">CV</a></nav></div></header>
+<nav class="tabs"><a href="index.html">Home</a><a href="research.html" aria-current=page>Research</a><a href="publications.html">Publications</a><a href="Yucheng_Zhu_CV.pdf">CV</a></nav></div></header>
 <main class="wide"><nav class="crumb"><a href="research.html">Research</a> / Unbounded DMTet</nav>
 <article class="rich">
 <header class="rhead">
@@ -62,16 +62,9 @@
 <figure class="light"><img src="garden/tabletop_closeup_ours_meshsplatting_gt.jpg" alt="Tabletop colour close-up: ours, MeshSplatting, ground truth" loading="lazy"><figcaption>Tabletop crop of test view 5: ours | MeshSplatting | ground truth.</figcaption></figure>
 </section>
 
-<section class="two">
-  <div><h2>What made the textures sharp</h2>
-  <ul><li><strong>Blur comes from geometry error.</strong> A height error of a few millimetres shifts the texture differently in each view, and averaging over views blurs it. Letting the vertices move during texture optimization fixes this.</li>
-  <li><strong>Highlights pull the geometry.</strong> The metal disc on the table has a moving highlight; with diffuse colour only, free vertices bent the surface to imitate it. A small, low-degree SH texture in stage A keeps the highlight in the colour and the geometry correct.</li>
-  <li><strong>Smoothing must scale with vertex count.</strong> nvdiffrec averages its Laplacian regularizer over vertices, so on a 2.09 M-vertex mesh it must be about 36× stronger, or the tabletop crumples into shards.</li>
-  <li>Restricting vertex motion to the normal direction did <em>not</em> help.</li></ul></div>
-  <div><h2>Limitations</h2>
+<section><h2>Limitations</h2>
   <ul><li>The distant background (house, wall, far foliage) is blurrier than near the table, because the first-stage geometry there is coarse.</li>
-  <li>One scene so far. This is work in progress.</li></ul></div>
-</section>
+  <li>One scene so far. This is work in progress.</li></ul></section>
 
 <section><details class="tech"><summary><h2>Technical details: what I changed in nvdiffrec</h2></summary>
 <p>NVIDIA's nvdiffrec (CVPR 2022) was designed for single objects: it needs a foreground mask for every image, a small bounding box, and a <strong>dense</strong> DMTet grid whose memory grows with the cube of the resolution. It cannot run as is on an unbounded outdoor scene. All changes are kept as a patch against NVlabs/nvdiffrec commit abf3a34.</p>
@@ -96,7 +89,7 @@
 <section><h2>Credits</h2>
 <p class="refs">Dataset: Mip-NeRF 360 (Barron et al., CVPR 2022), scene <em>garden</em>. Built on nvdiffrec / DMTet (NVIDIA) and nvdiffrast; depth prior from VGGT. MeshSplatting renders and geometry come from my run of the authors' public code.</p></section>
 </article>
-<nav class="pager"><a class="pv" href="meshsplatting.html"><small>← Previous</small>4D MeshSplatting</a><a class="nx" href="tornado4d.html"><small>Next →</small>Tornado4D</a></nav></main>
+<nav class="pager"><a class="pv" href="4Dmeshsplatting.html"><small>← Previous</small>4D MeshSplatting</a><a class="nx" href="tornado4d.html"><small>Next →</small>Tornado4D</a></nav></main>
 <script>
 {
 const A="garden/views/", P={"0":[20.09,21.51],"5":[21.14,24.02],"12":[23.13,25.10],"19":[23.94,26.26]};
